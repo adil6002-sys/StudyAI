@@ -14,6 +14,7 @@
 - 4.2
 - 4.3
 - 4.4
+
 # StudyAI — Individual Work Documentation
 
 **Institution:** BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT  
