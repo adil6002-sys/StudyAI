@@ -15,7 +15,7 @@ import Schedule from "./pages/Schedule";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 
-import Login from "./pages/Login";
+import Login from "./pages/login";
 import Signup from "./pages/signup";
 
 function ProtectedRoute({ children }) {
