@@ -1,11 +1,11 @@
-# StudyAI — Individual Contribution: Gunashekhar
+# StudyAI — Individual Contribution: Gunashekar K
 
 **Institution:** BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT  
 **Semester:** 5TH SEMESTER  
 **Project:** STUDY AI PROJECT  
-**Team Member:** Gunashekhar  
+**Team Member:** Gunashekar K 
 **Role:** Team Member  
-**GitHub Branch:** `Gunashekhar`
+**GitHub Branch:** `Gunashekar K`
 
 ## 1. Contribution overview
 
