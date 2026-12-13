@@ -18,4 +18,4 @@
 - 1.3
 - 5.5
 
-The individual source-code contributions for the assigned tasks will be uploaded to this branch by the team member.
+
