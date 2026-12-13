@@ -1,17 +1,37 @@
-# Syed Mohammed Aheed
-## StudyAI Project — Individual Contribution
-
-**Institution:** BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT
-
-**Semester:** 5th Semester
-
-**Project:** STUDY AI PROJECT
-
-**Team Member:** Syed Mohammed Aheed
-
-**Assigned Tasks:**
-- 2.1
-- 2.2
-- 2.3
-- 2.4
+StudyAI — Individual Work Documentation
+Institution: BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT  
+Semester: 5TH SEMESTER  
+Project: STUDY AI PROJECT  
+Team Member: Syed Mohammed Aheed  
+GitHub Branch: `Syed-Mohammed-Aheed`
+My contribution to StudyAI
+In this project, I contributed to the development of StudyAI, a web-based AI study companion and assessment platform. The work documented below follows the task allocation for my role. Each section explains the problem addressed, the implementation approach and how that work connects to the complete application.
+The descriptions are written around the actual project structure and the source files included with this contribution. Where a task involved planning, deployment configuration or integration rather than one standalone source file, the explanation describes that work in the context of the implemented system.
+Task 2.1 — Develop Study Material Upload and Processing Module
+I worked on the student-facing upload flow that gives StudyAI the content it needs for the later learning features. The Upload page lets a student provide study material through the available file or text input, enter the subject and submit it to the backend. The page uses the shared API client and application context so that a successful upload can update the selected material and make it available to the summary, flashcard and quiz pages.
+On the backend, the upload endpoint accepts PDF, DOCX and TXT files. It checks the file extension, extracts readable text using the appropriate document reader, and also supports pasted text. The subject is required and the extracted content must contain at least ten characters. The application limits uploads to 20 MB. After validation, the backend creates a material record containing the authenticated user's ID, subject, filename, extracted content, word count and a short preview. It saves that record and returns the material ID and upload details to the frontend.
+This processing step is important because the AI features work from the extracted text rather than directly from the original document file. Once the material is stored, the other StudyAI modules can refer to it by its material ID instead of asking the student to upload the same document again.
+Related implementation and project artefacts: frontend/src/pages/Upload.jsx; backend/app.py — /api/upload-material and extract_text(); frontend/src/context/AppContext.jsx.
+Task 2.2 — Develop AI Summary and Flashcard Generation
+I worked on two revision features that turn a student's selected study material into smaller learning units. The Summary page requests a summary for the currently selected material and presents the returned text using ReactMarkdown, so headings, lists and other Markdown structure from the generated response remain readable. The page shows the generated result and uses the shared application state to stay connected to the material selected elsewhere in the application.
+The Flashcards page requests a set of cards from the backend for the selected material. In the current page implementation, the request asks for ten cards. When the response arrives, the page resets the deck to its first card and clears the previous known-card progress. A card can be flipped to reveal its answer; the student can move forward or backward, skip a card, shuffle the deck, restart the deck or mark a card as known. The page calculates a simple review percentage from the number of cards marked known.
+The backend stores generated flashcard sets and provides a retrieval endpoint. The shared application context loads saved sets for the signed-in user and restores the most recently saved set. This makes the revision workflow more useful than a one-time AI response: the student can return to the saved flashcards when using the application again.
+Related implementation and project artefacts: frontend/src/pages/Summary.jsx; frontend/src/pages/Flashcards.jsx; frontend/src/context/AppContext.jsx; backend/app.py — /api/generate-summary, /api/generate-flashcards and /api/get-flashcards; backend/groq_service.py.
+Task 2.3 — Develop AI Quiz Generation and Automated Evaluation
+I worked on the quiz workflow that lets a student check their understanding of uploaded study material. The Quiz page uses the selected material from the shared application context and sends the quiz configuration to the backend. The quiz-generation request includes the material ID, question count and quiz type. The supported formats in the backend are multiple-choice, true/false and short-answer questions, and the backend restricts the requested question count to the allowed range.
+After the questions are returned, the page presents them for the student to answer and keeps the selected answers in page state. When the student submits the quiz, the answers and quiz ID are sent to the submission endpoint. The backend retrieves the saved quiz, checks that it belongs to the authenticated user and evaluates the submitted answers against the stored questions. The result is then returned to the frontend for review.
+The quiz result also contributes to the wider progress view. Quiz history and performance data can be used by the dashboard to show scores and identify topics that may need more revision. This connects the assessment feature with the student's ongoing learning record instead of treating each quiz as an isolated activity.
+Related implementation and project artefacts: frontend/src/pages/Quiz.jsx; backend/app.py — /api/generate-quiz and /api/submit-quiz; backend/groq_service.py; frontend/src/context/AppContext.jsx.
+Task 2.4 — Develop Adaptive Study Scheduling and Performance Tracking
+I worked on the schedule page that presents a structured plan for the student's upcoming study sessions. The page requests a schedule from the backend using the selected study context and displays the returned daily tasks in a format that students can follow. The schedule interface keeps task completion state interactive, allowing the student to mark a task as complete or incomplete while working through the plan.
+The page also provides export options. The schedule can be exported as CSV for use in a spreadsheet and as a PDF for a more portable copy. These options make the generated plan easier to keep alongside a student's other study material. The page uses the shared application state and API client so that schedule generation remains part of the same authenticated StudyAI workflow.
+The scheduling feature is intended to turn learning activity into a practical plan rather than simply displaying AI-generated text. The backend's schedule-generation service creates a seven-day plan, while performance information from quiz activity can help prioritize areas that need revision. The plan is a study aid: students can use it as a guide and adjust their work as their learning needs change.
+Related implementation and project artefacts: frontend/src/pages/Schedule.jsx; backend/app.py — /api/get-schedule; backend/groq_service.py — generate_study_schedule(); frontend/src/context/AppContext.jsx.
+How my work fits into the complete application
+My assigned tasks form part of a shared application. The frontend, backend, AI service, authentication and storage components depend on one another, so the result of each task is intended to work with the corresponding modules developed by the other team members. The source files in this contribution folder should therefore be understood as the files related to my assigned responsibilities, not as a separate standalone version of StudyAI.
+Technologies used in my task areas
+React, JavaScript, React Hooks, React Context, Axios, ReactMarkdown and the StudyAI REST API.
+Running the integrated project
+The contribution files are intended to be used with the complete StudyAI project. For local execution, install the backend requirements and run the Flask application from the `backend` directory. In a separate terminal, install the frontend packages and run the Vite development server from the `frontend` directory. Configure the required environment variables and Firebase credentials locally before starting the services.
+Private credentials, API keys, service-account files and local environment files must remain outside the public repository.
 
