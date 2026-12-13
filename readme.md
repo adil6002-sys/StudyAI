@@ -1,70 +1,55 @@
-# Jyothi Sai Teja
-## StudyAI Project — Individual Contribution
-
-**Institution:** BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT
-
-**Semester:** 5th Semester
-
-**Project:** STUDY AI PROJECT
-
-**Team Member:** Jyothi Sai Teja
-
-**Assigned Tasks:**
-- 4.5
-- 4.6
-- 5.1
-
 # StudyAI — Individual Contribution: Jyothi Sai Teja
 
-**Project:** StudyAI — AI-Powered Personalized Learning and Assessment Platform  
-**Contribution branch:** `contribution/sai-teja`  
-**Role:** Team Member
+**Institution:** BALLARI INSTITUTE OF TECHNOLOGY AND MANAGEMENT  
+**Semester:** 5TH SEMESTER  
+**Project:** STUDY AI PROJECT  
+**Team Member:** Jyothi Sai Teja  
+**Role:** Team Member  
+**GitHub Branch:** `Jyothi-Sai-Teja`
 
 ## 1. Contribution overview
 
-The frontend API client and shared context support integration; Firebase initialization supports authentication. Do not place actual environment files or credentials in this package.
+This folder contains the source files associated with the tasks allocated to Jyothi Sai Teja. The file descriptions below explain the purpose of each included file within the integrated StudyAI application. The folder is organized as a focused contribution package; files that are shared by multiple application features may also be present in other members' folders.
 
-This folder contains a focused copy of the source files most relevant to the assigned tasks, together with this guide. The integrated application remains the canonical version in the team's `main` branch.
+## 2. Assigned tasks
 
-## 2. Assigned SkillWallet tasks
-
-| Task ID | Task | What the task covers |
+| Task ID | Task title | Scope |
 |---|---|---|
-| `4.5` | Develop Performance Analytics Dashboard and Responsive UI | Display learning progress, quiz history, performance indicators and dashboard visualizations. |
-| `4.6` | Integrate Frontend with Backend Services | Configure frontend API requests and connect application state to backend responses. |
-| `5.1` | Prepare Application for Deployment | Prepare frontend configuration for deployment and document environment configuration without exposing secrets. |
+| **4.5** | **Develop Dashboard and Progress Visualization** | Covers the dashboard presentation of learning activity, quiz performance and progress information. |
+| **4.6** | **Implement Firebase Authentication and User Management** | Covers frontend Firebase initialization and the authentication-aware client setup used by the application. |
+| **5.1** | **Implement API Integration and Frontend-Backend Communication** | Covers the shared API client and application context used to attach authentication information and share user/application state. |
 
 ## 3. Source-code files included
 
-| File | Explanation |
+| File | Purpose and functionality |
 |---|---|
-| `frontend/src/pages/Dashboard.jsx` | Dashboard statistics, quiz performance and topic-level progress display. |
-| `frontend/src/utils/api.js` | Axios API client and authentication-token request handling. |
-| `frontend/src/firebase.js` | Initializes the Firebase client used by the frontend. |
-| `frontend/src/context/AppContext.jsx` | Shares user, material and generated-content state across pages. |
-| `frontend/src/App.css` | Application-level component styling. |
-| `frontend/src/index.css` | Global styles, design tokens and responsive presentation. |
+| `frontend/src/firebase.js` | Initializes the Firebase client application and exports the authentication and Firestore services used by the frontend. |
+| `frontend/src/utils/api.js` | Creates the Axios API client, configures the backend base URL and attaches the signed-in user's Firebase ID token to requests. |
+| `frontend/src/context/AppContext.jsx` | Maintains shared user, material and generated-content state and coordinates application data refresh behavior. |
+| `frontend/src/pages/Dashboard.jsx` | Displays dashboard statistics, quiz performance visualizations and topic-level progress information. |
+| `frontend/src/App.css` | Defines application-level layout and component styling used across the frontend. |
+| `frontend/src/index.css` | Defines global styles, typography, base element behavior and shared visual foundations. |
 
-## 4. How the related code fits together
+## 4. Implementation context
 
-StudyAI uses a React/Vite frontend to present learning workflows. Frontend requests are sent to the Flask backend through the configured API client. The backend uses Groq for AI-generated learning content and Firebase/Firestore for persistence, with the local JSON fallback implemented in the storage service.
+StudyAI is a web-based AI study companion. Its React frontend provides the learner-facing pages and interactions. The Flask backend exposes API endpoints for application operations. The AI-generation service supplies learning content, while Firebase/Firestore provides application data storage. The files in this folder connect to the relevant parts of that overall application according to the assigned task areas.
 
-The short `Contribution guide` comment at the top of copied source files explains the purpose of that file in this contribution package. These comments do not change program behavior.
-
-## 5. Technologies relevant to this contribution
+## 5. Technologies used in the related implementation
 
 - React
-- JavaScript
+- Firebase Authentication
+- Cloud Firestore
 - Axios
-- Firebase Web SDK
 - Chart.js
+- react-chartjs-2
 - CSS
 
-## 6. Running the integrated project
+## 6. Running the integrated application
 
-The contribution folder is a focused code reference, not a standalone deployment. To run the complete application, use the root project structure:
+These contribution files are intended to be used as part of the complete StudyAI project. To run the integrated application, use the project-level backend and frontend directories.
 
-### Backend — PowerShell terminal
+**Backend (PowerShell):**
+
 ```powershell
 cd backend
 python -m venv venv
@@ -73,35 +58,20 @@ pip install -r requirements.txt
 python app.py
 ```
 
-### Frontend — second terminal
+**Frontend (a separate terminal):**
+
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Configure the required environment variables locally before running. Never copy real credentials into this ZIP or commit them to GitHub.
+Configure the environment variables and Firebase credentials required by the project in the local environment. Do not add real credentials, API keys or passwords to the repository.
 
-## 7. Testing and completion record
+## 7. Configuration and security
 
-Document only work that was actually performed by the contributor. For each test, record:
-- Feature or endpoint tested.
-- Input or test condition.
-- Expected behavior.
-- Actual result.
-- Defect found and resolution, if any.
-- Date and related Git commit, if available.
-
-Do not describe a suggested test as passed unless it was actually run. The supplied `backend/test_groq.py` is a Groq connectivity check, not a complete automated test suite.
-
-## 8. Security and files intentionally excluded
-
-The package intentionally excludes `.env` files, Firebase service-account JSON files, API keys, passwords, access tokens, `local_db.json`, `node_modules`, Python virtual environments, and generated build folders. Add only safe placeholder configuration examples when needed.
-
-## 9. Individual contribution and attribution
-
-This package maps the assigned tasks to relevant files from the supplied integrated project snapshot. A file's presence in this folder is not proof that one person independently authored every line. Each contributor should describe the changes they personally made and use their own Git commits as evidence of authorship.
+The contribution package does not include private environment files, Firebase service-account credentials, API keys, passwords, access tokens, local user databases, installed dependency folders, Python virtual environments or generated build output. These items must remain in the appropriate local or hosting environment and should not be committed to GitHub.
 
 ---
 
-*StudyAI — Individual Contribution Package*
+**StudyAI — Individual Contribution**
